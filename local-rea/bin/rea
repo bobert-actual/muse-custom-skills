@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Wrapper for the REA (Reverse Engineer Anything) CLI, installed locally in this skill.
+# Usage: bin/rea <command> [args...]
+# Full command list: bin/rea --help
+set -euo pipefail
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Hopper demo (the owner's order): durable user-local install under ~/.local/share/rea/hopper
+# (moved off /opt on 2026-10-27 — /opt is wiped by VM replacements; /opt/hopper is a symlink to the same tree).
+export HOPPER_LAUNCHER_PATH="${HOPPER_LAUNCHER_PATH:-$HOME/.local/share/rea/hopper/bin/Hopper}"
+# Hopper's Qt6 runtime also lives in user space (~/workspace/tools/hopper/qt-root, .debs kept alongside) —
+# system packages do not survive VM replacements either.
+export LD_LIBRARY_PATH="$HOME/workspace/tools/hopper/qt-root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export QT_PLUGIN_PATH="$HOME/workspace/tools/hopper/qt-root/usr/lib/x86_64-linux-gnu/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+exec "$SKILL_DIR/node_modules/.bin/rea" "$@"

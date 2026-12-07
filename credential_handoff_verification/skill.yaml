@@ -1,0 +1,25 @@
+name: credential_handoff_verification
+title: Verify Credentials Before Handoff
+description: Authenticate a credential against its live service before handing it to the user, so a summary-sourced password never reaches them unverified and failed attempts never lock them out.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-4af5a223
+  - assistant-msg-85bc301c
+  - assistant-msg-29c85883
+  - assistant-msg-edeb8e4d
+  - assistant-msg-033c0ffa
+  - message:37f15473
+  - message:4b327001
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every credential handed to the user was authenticated against its live service from the delivery copy in the same session, with zero handoffs resting on a deployment summary alone, zero account lockouts caused by agent supplied wrong credentials, and every delivered value labelled as a password or a token. One unverified handoff or one agent caused lockout counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: The Paperless handoff failed at every layer in this window. The user was told the bootstrap password still stood because its credential file was still on the remote host (assistant-msg-4af5a223, assistant-msg-85bc301c), but a live check proved neither that value nor the one the user pasted authenticated, and the agent owned that the token-verified claim came from the deploying chat summary and did not survive a live check (assistant-msg-29c85883). The repeated attempts with the dead credential then triggered the allauth failed login lockout, which blocked the user even after the password was reset, until the counters were cleared (assistant-msg-edeb8e4d). The pasted value turned out to be the user API token, a different kind of credential, which was then stored on the remote host only and verified live with a 200 from the documents endpoint (assistant-msg-033c0ffa). Neither existing managed skill covers this. web_session_self_repair, read in full, covers recovering the agent own lapsed sessions, and background_work_status_verification, read in full, covers checking artifacts behind status claims, but neither requires live authenticating a credential before handing it to the user, distinguishing a token from a password, or checking lockout counters before blaming a stale copy. Two other candidate findings were deliberately not proposed. The YouTube Studio front door entry fault (assistant-msg-f9167095) and the draft invisible checker fault (assistant-msg-4eee3bd9) belong to youtube_studio_upload_verification, which already covers channel confirmation and draft inclusive Studio checks and is still inside its measurement window until 2026-11-21, and the stale watch bid (assistant-msg-461747c5) and the 24 hour late stored end time (assistant-msg-b249181c) belong to watch_coverage_integrity, which already carries the stale result gate and is inside its window until 2026-11-16. The active learned skills number nine plus one retired, below the consolidation threshold, and the remaining window signals, the proxy wedge handled with correct scoping, the community post platform gate staged without loss, and the roughly 120 tool failures with no per failure mechanism, support no proposal.
+  review_after: 2026-12-06T00:29:14.253392+00:00
+  reviewed_at: 2026-11-06T00:29:14.253392+00:00
+  run_id: sirun_57213e3ba87e4798b30eb5bbab442207

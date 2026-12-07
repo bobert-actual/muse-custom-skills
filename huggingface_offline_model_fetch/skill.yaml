@@ -1,0 +1,24 @@
+name: huggingface_offline_model_fetch
+title: Fetch Hugging Face Models Without an Approval Flood
+description: Download a Hugging Face model once with Xet disabled, then run the model fully offline so chunked downloads never flood the user with approval prompts or retry loops.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-8ac91c47-a2e9-4e20-9ae5-d13bb5f34892
+  - message:cf56feb3-e3e8-4a66-9a24-cbe88bab9332
+  - message:7333c5d6-0440-4aee-bf86-40612b029257
+  - assistant-msg-e7ccd0a3-55da-4886-b328-37ced63f986a
+  - assistant-msg-75ef67b3-582a-47fe-b823-0461f57cd1b2
+  - assistant-msg-69488687-43e6-e716-738b-8f6de50b8b15
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, every Hugging Face model fetch runs with Xet disabled as one contained prefetch followed by an offline run, with zero approval prompt floods, zero download retry storms and zero stop orders caused by a fetch. One fetch that floods prompts or restarts a blocked download counts as failure.
+    window_days: 14
+  needs_review: false
+  rationale: A TranscribePsy bench test pulled its model through Hugging Face Xet, which reconstructs files from dozens of chunks. Each chunk hit the approval gate, producing about 41 approval cards in about 90 seconds (assistant-msg-8ac91c47-a2e9-4e20-9ae5-d13bb5f34892), the user issued stop orders (message:cf56feb3-e3e8-4a66-9a24-cbe88bab9332 and message:7333c5d6-0440-4aee-bf86-40612b029257), and only 2.4 MB landed because a blocked chunk failed the file and retries restarted it (assistant-msg-e7ccd0a3-55da-4886-b328-37ced63f986a). The fix that worked was HF_HUB_DISABLE_XET=1 for one contained prefetch, then HF_HUB_OFFLINE=1 for the run, with stop and report on a block instead of retrying (assistant-msg-75ef67b3-582a-47fe-b823-0461f57cd1b2), after which the same bench completed at 0.49 percent word error rate and 6.5 times real time (assistant-msg-69488687-43e6-e716-738b-8f6de50b8b15). Skill search found no existing skill covering Hugging Face downloads, Xet or offline prefetch, so this codifies the verified method where a future model task will find it. Other packet signals did not support a proposal. The deterministic rollups name counts without a mechanism, the roughly 120 tool failures in this chunk carry no per failure detail beyond tool names, the council wording contamination was corrected inside the same round and its measured roughness standard is already in MEMORY.md, and the healthy Chatterley cadence guard needs no change.
+  review_after: 2026-10-29T20:05:20.922483+00:00
+  reviewed_at: 2026-10-15T20:05:20.922483+00:00
+  run_id: sirun_4ce79f62e28c4b779814b2af25477125

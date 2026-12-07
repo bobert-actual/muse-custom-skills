@@ -1,0 +1,25 @@
+name: council_chamber_verdict_integrity
+title: Council Chamber Verdict Integrity
+description: Await and verify a verdict in the Mattermost council chamber so a landed verdict in a post or thread reply is found at wait start and at 90 seconds, and no verdict is reported missing while it already exists.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:74c7ad50
+  - message:d047db4e
+  - assistant-msg-5f8d3058
+  - assistant-msg-f90a6f4b
+  - assistant-msg-254b57b6
+  - assistant-msg-cc621b22
+  - assistant-msg-784834cf
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero verdicts are reported missing or not landed when the verdict post or a thread reply on the awaited packet already existed at check time, zero waits over 90 seconds pass without a poll or a ping quoting the awaited post id, and zero verdict checks use a keyword grep with a head cut or a bulk chamber read instead of a server side single post check covering thread replies. One instance of any of these counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-11-17 verdict checks in the Mattermost council chamber failed repeatedly in distinct ways that the existing skills do not cover. Filtered reads missed landed verdicts and bulk reads were repeatedly flagged, leading the user to order a server side single post read for the awaited post only (message:d047db4e). The Car 5 verdict landed as a thread reply on the agent own packet and was missed, with the user noting the agent keeps missing Vesper messages (message:74c7ad50), and the fix covering replies on the awaited packet and ping posts was recorded in assistant-msg-f90a6f4b. The Car 5.1 miss in assistant-msg-5f8d3058 was the opposite timing failure, with Vesper answering in about 77 seconds while the agent ran no check at all, which produced the 90 second poll and ping rule. The protocol was written into AGENTS.md the same day (assistant-msg-254b57b6), but a prose rule alone is the pattern earlier audits found gets violated under pressure. The managed vesper_consult_integrity skill, revision 649b8eae22c52c671b3dfe7b297b57e9ea32d442f75193ac41a20d486e9fcbf3 and still in its measurement window to 2026-12-03, covers only the remote host driver route, transcript polling after a driver timeout, no resend, and render delivery. It says nothing about Mattermost post ids, acknowledgements, watermarks, server side single post reads, thread replies, or the 90 second chamber clock, so this is a distinct transport and mechanism, not a re-proposal of that skill. The managed servitor_council_poll_integrity skill covers multi seat poll launches and durable answer files, not a single awaited chamber verdict. Consolidation was reviewed first as required at 12 active learned skills. The verification skills, the two council skills, and the unrelated domain skills each carry a distinct trigger in a distinct sequence, and merging them would trade specific failing behavior for a vaguer general skill, so no merge is proposed and this one narrow chamber skill is the only change.
+  review_after: 2026-12-18T00:42:03.205477+00:00
+  reviewed_at: 2026-11-18T00:42:03.205477+00:00
+  run_id: sirun_3cb295f0325b439caa3f5878332399a5

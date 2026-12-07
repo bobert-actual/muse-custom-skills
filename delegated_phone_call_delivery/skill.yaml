@@ -1,0 +1,26 @@
+name: delegated_phone_call_delivery
+title: Delegated Phone Call Delivery
+description: Place a delegated phone call so the intended person or a complete voicemail brief actually lands, with the outcome verified from the call record before it is reported.
+category: Communication
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - c68b6893
+  - a02a0a77
+  - 1976011b
+  - fc341d3
+  - 5a5f6420
+  - a0b693b9
+  - ba90ec39
+  - 134b80a1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every delegated phone call is classified from its call record as spoke to a named person, complete message left, or not delivered with the failed stage named, with zero calls reported as a message left where the duration or saved message shows the brief never landed, and zero messages left on a wrong IVR branch. One instance of either counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'Delegated phone calls failed in their mechanics, not their substance, four times in one morning of GenerLink quote outreach. The Diverse Electric attempt reached voicemail and ended after about four seconds with no message left (c68b6893), and the redial was cut after about two seconds on voicemail detection even though the brief said to leave a message (1976011b, fc341d3). The Bear River attempt pressed 2 for billing instead of the correct branch and hung up with no message (a02a0a77), and its redial saved a voicemail that held only a short callback request, with the detailed brief missing from it (5a5f6420). The live human path worked the same day, with the GLE call answered and settled (a0b693b9) and the Stash call connecting the user in (ba90ec39), so the reusable gap is narrow and specific: IVR branch choice, surviving voicemail detection, delivering the whole brief, and verifying delivery from duration or the saved message before reporting. Skill search found no skill covering phone calls, voicemail or a phone agent, and connector search found no phone call connector doc, so this codifies the method as a new skill. Consolidation was reviewed first as required at 11 active learned skills. I read vesper_consult_integrity, servitor_council_poll_integrity, publishing_session_and_upload_verification, watch_coverage_integrity and background_work_status_verification in full: the verification skills govern distinct triggers in sequence (background artifacts, user path handoffs, credentials, personal assets), the two council skills govern a single consult against a multi seat poll, and publishing, watch coverage, Hugging Face fetch, local REA and the visual gate each govern one unrelated domain, so no merge is proposed and no sound guidance is traded for a vaguer general skill. Other window signals were not proposed. The three false waiting on Vesper reports fall under vesper_consult_integrity, published 2026-11-03 and still inside its measurement window until 2026-12-03, the T.Rex viewer false fixed report falls under user_path_handoff_verification still inside its window, the publishing driver work was already merged into publishing_session_and_upload_verification on 2026-11-16, the eBay cooldown runs were correctly reported as PARTIAL or blind under watch_coverage_integrity with the failure upstream in shared source rate limiting rather than in reporting, the running ahead correction was a single self corrected incident, and the remote host Chrome tab litter repeats a rule already carried in AGENTS.md and in the council poll skill cleanup step.'
+  review_after: 2026-12-17T00:29:54.274095+00:00
+  reviewed_at: 2026-11-17T00:29:54.274095+00:00
+  run_id: sirun_3b38ac8a07c24b0fb5515efcefa66a4b

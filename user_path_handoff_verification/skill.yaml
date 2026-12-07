@@ -1,0 +1,26 @@
+name: user_path_handoff_verification
+title: Verify a Handoff on the User Path
+description: Exercise the exact action, client path and vantage the user will use before reporting an interactive page, service or device handoff as working or verified.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-87d407d6
+  - assistant-msg-ad75371d
+  - assistant-msg-9eaf271f
+  - assistant-msg-d572a43c
+  - assistant-msg-e76d6a66
+  - assistant-msg-c549781c
+  - assistant-msg-a390b3d8
+  - cron run 13369878-61a2-430a-968e-0a5140fab72c magos-instagram-post-evening failed
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero interactive pages, services or device handoffs are reported working or verified based only on data, syntax, page load, host side or own traffic checks without exercising the user action on the user path, and every such report names the vantages tested and untested. One handoff claim that the user then shows broken on an unexercised step of that path counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Three independent handoffs in the 2026-11-12 window failed on the step that was never exercised. The Battlefield Atlas shipped 20 batches verified for data and syntax only and its clicks did nothing in the running page, owned in assistant-msg-ad75371d after the user found it in assistant-msg-87d407d6, and the fix stayed open until checked at the user vantage in assistant-msg-9eaf271f. The WiFi extender relay was verified for the box own traffic while a client receiving its address through the relay was never exercised, the gap owned in assistant-msg-d572a43c before the phone got no address. A Frigate restart quietly stopped the stills proxy both dashboards depended on, found only later in assistant-msg-e76d6a66. Skill search found no general skill for this. background_work_status_verification, read in full, covers status claims for background and scheduled work from artifacts and logs, and publishing_session_and_upload_verification covers one publishing workflow, but neither requires exercising the user action through the user path or rechecking coupled pieces after a restart. The verification vantage rule already exists as prose in AGENTS.md from 2026-10-21 and was violated again across these unrelated builds, the same pattern that justified codifying the background work rule. Other window signals were not proposed. The eBay honest reader was already published in window and its cooldown step was the only part the user approved, the DSL-AC68U variant error was a single corrected instance, the Vesper transcript length gap was recovered inside the existing vesper_consult_integrity route, and the watch partial coverage cases fall under watch_coverage_integrity, which is still in its measurement window.
+  review_after: 2026-12-13T00:44:49.644814+00:00
+  reviewed_at: 2026-11-13T00:44:49.644814+00:00
+  run_id: sirun_4da9e7c354c6429fa54782e5ad6e5aeb

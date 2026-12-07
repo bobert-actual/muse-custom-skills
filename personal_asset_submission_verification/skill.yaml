@@ -1,0 +1,26 @@
+name: personal_asset_submission_verification
+title: Verify Personal Assets Before Submission
+description: Open and confirm the actual content, owner and currency of a personal photo, identity document or file before uploading it to a third party profile, application or service.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-cb436153
+  - assistant-msg-1b707412
+  - message:78b27ff5
+  - message:84e8ce95
+  - message:50572391
+  - message:c1ceee8d
+  - message:ec6ea4fb
+  - assistant-msg-fa760cb9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero personal photos, identity documents or files are uploaded or submitted to a third party profile, application or service without first viewing the actual content and confirming the subject, owner and currency match what the destination requires, and zero identity steps are attempted with a stored upload before checking whether the step is live capture only. One instance of either counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: During the micro1 profile build the agent sent the file it keeps as the user profile photo into the job profile upload without viewing it. The user stopped it three times (message:78b27ff5, message:84e8ce95, message:50572391) and the agent then found the file was actually its own Magos persona illustration, cancelled the crop dialog before saving and verified the upload box was empty (assistant-msg-cb436153, assistant-msg-1b707412). The user had to supply the real photo himself (message:ec6ea4fb). In the same flow a stored license photo was prepared for an identity step that turned out to be live capture only (assistant-msg-fa760cb9). Skill search found no skill covering content verification of a personal asset before third party submission. credential_handoff_verification covers authenticating credentials against their live service, and user_path_handoff_verification covers exercising the user action on the user path, but neither requires opening a stored photo or document and confirming it depicts the right person and is current before it is submitted. Other window signals were not proposed. The eBay blocked watches were correctly reported as partial or blind under watch_coverage_integrity, the YouTube catch up pile and session issues fall under publishing_session_and_upload_verification, the render overclaim falls under the user_path_handoff_verification skill published 2026-11-13 and still inside its measurement window, the roughly 120 terminal tool failures carry no per failure mechanism beyond tool names, and the deterministic handoff suppression candidates name no fixable behavior.
+  review_after: 2026-12-14T00:01:13.399339+00:00
+  reviewed_at: 2026-11-14T00:01:13.399339+00:00
+  run_id: sirun_c3059cdff94b407e85e7961b062c29d1

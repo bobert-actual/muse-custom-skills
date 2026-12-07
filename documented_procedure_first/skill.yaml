@@ -1,0 +1,22 @@
+name: documented_procedure_first
+title: Documented Procedure First
+description: Follow the proven procedure already recorded in memory and workspace notes for a recurring operation instead of inventing a new one, and verify each recorded precondition before acting.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - c787cea9
+  - b6690c7a
+  - MEMORY.md entry VESPER UPDATE MECHANISM proven 2026-11-25
+  - MEMORY.md entry Vesper update mechanism correction twice 2026-11-25
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero recurring operations are executed or handed to the user through an invented procedure that contradicts a proven procedure recorded in MEMORY.md, AGENTS.md, TOOLS.md or the project workspace, zero user steps are assigned that the record assigns to the agent, and every such operation cites the recorded procedure it followed. One invented or contradicted procedure counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'The Vesper update in this window is the clearest instance. A proven mechanism was already recorded in MEMORY.md: the app contents are swapped in place as the owning user over SSH, backups live in the home directory, and the user only signs in if asked, with no user run script and no sudo. The agent instead built a sudo and rename script and then a user run script, and the user corrected it twice on 2026-11-25 before the recorded method was used and verified live at version 1.3.0 (handles c787cea9 and b6690c7a from the earlier chunks, and the MEMORY.md VESPER UPDATE MECHANISM entry). Skill search found no skill covering a documented procedure check before acting. self_awareness grounds answers about the agent in its filesystem, and the verification skills govern status, handoff and credential claims after work, but none requires searching the recorded proven procedure for a recurring operation before inventing one. Consolidation was reviewed first at 14 active learned skills: the verification skills, the two council skills and the domain skills each govern a distinct trigger in a distinct sequence, and merging them would trade specific failing behavior for a vaguer general skill, so no merge or retirement is proposed and this one narrow skill is the only change. The other window signals were not proposed: the Rite 103 YouTube wrong channel failure falls under publishing_session_and_upload_verification, still inside its measurement window to 2026-12-16, and the remote host rebuild firewall rule loss was a single restored instance with no repeated mechanism shown.'
+  review_after: 2026-12-26T00:01:15.331230+00:00
+  reviewed_at: 2026-11-26T00:01:15.331230+00:00
+  run_id: sirun_15fda5aff837412298085c73bbdb294f

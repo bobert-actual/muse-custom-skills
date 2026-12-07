@@ -1,0 +1,31 @@
+name: vesper_consult_integrity
+title: Adept Vesper Consult Integrity
+description: Consult Adept Vesper through the remote host driver so the actual evidence reaches her, her answer is recovered from the transcript before any failure is scored, and nothing is attributed to her that she did not say.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-2ea8f541
+  - assistant-msg-b71354af
+  - assistant-msg-ddde6fe1
+  - assistant-msg-b1dce7ff
+  - message:6a8c6021
+  - assistant-msg-e6da8cca
+  - assistant-msg-fd2a88a1
+  - assistant-msg-92810d23
+  - assistant-msg-f2be7d99
+  - assistant-msg-4f922127
+  - assistant-msg-6ad4f746
+  - assistant-msg-40688b84
+  - assistant-msg-6321c47e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero Vesper consults are reported failed, silent or confirming without first polling her transcript after any driver timeout, zero prompts are resent after a timeout while a transcript answer exists or is still pending, zero positions are attributed to Vesper without a transcript or driver answer for that consult, and zero visual refinement verdicts are taken from a description alone when the render or artifact exists. One instance of any of these counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Vesper consults failed at both ends in this window and both failures produced false reports. In the Leman Russ consult the agent first stated Vesper had confirmed specs she never confirmed (assistant-msg-2ea8f541), then corrected that she had timed out with no reply (assistant-msg-b71354af), then corrected again that she had replied and the answers were sitting in the transcript unchecked (assistant-msg-ddde6fe1). The Penitent pass was first judged from a description only until the user ordered that she judge the renders as well (message:6a8c6021), after which the rebuilt driver image field proved she could see the attached image (assistant-msg-e6da8cca). The hunt jobs showed the same transport shape, with a rigs run reporting comms failed while Gemini covered (assistant-msg-fd2a88a1), and the diagnosis separated impatient callers, intermittent proxy resets and slow app replies (assistant-msg-92810d23). The caller side fix was applied and verified only inside four hunt job bodies (assistant-msg-f2be7d99), and it then worked in the wild, with a clean Mac mini run (assistant-msg-4f922127), a rigs answer recovered on the first transcript poll (assistant-msg-6ad4f746), and Imperial Armour and load spreading answers likewise read from the transcript after driver timeouts (assistant-msg-40688b84, assistant-msg-6321c47e). Skill search found no skill covering this driver, and the managed servitor_council_poll_integrity skill covers multi seat poll launches, durable answer files and bylines, not the single consult route to Vesper, the 240 second budget, transcript poll recovery, the ban on resending, failed layer naming or image delivery. This codifies the proven recovery protocol once so main chat consults and future jobs stop re-deriving it. Other window signals were not proposed. The Facebook composer repair was completed and checksum verified in window and its next failure converted to a safe staged catch-up with zero duplicates, the hunt staggering and index pruning were fixed and verified in their job bodies, and the Groq lore demotion was already applied across the protocol, the daily job template note, the series note and MEMORY.
+  review_after: 2026-12-03T00:02:18.386583+00:00
+  reviewed_at: 2026-11-03T00:02:18.386583+00:00
+  run_id: sirun_6a4b4469bf7a4bfebffc2b7e73e33fd4

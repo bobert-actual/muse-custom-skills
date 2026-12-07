@@ -1,0 +1,26 @@
+name: hermes_subbot_install_integrity
+title: Install Hermes Sub-Bots Without Locking Them Out
+description: Install or rebuild a Hermes sub-bot profile so its locked config and credential files stay readable by its own user, its feeder path is reachable, and its declared toolset is proven after restart.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 085acc53
+  - 8d473ecd
+  - a803e4f1
+  - c0ec9809
+  - 92debfcf
+  - 6e8df679
+  - assistant-msg-d6cfba85
+  - assistant-msg-d6718939
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every Hermes sub-bot install or rebuild passes its first graded probe series with zero credential or config files unreadable by the bot own user, zero feeder packets stranded by a parent directory permission, zero config parse errors in the gateway journal after restart, and a toolset probe matching the declared spec. One lockout, stranded packet batch or posture drift found only after handoff counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'The same lockout mechanism recurred across the Cog and Watcher installs in this window and each instance was found only by a later probe. Watcher probe 1 passed its fence and gateway checks while its .env sat at root and root mode 600, so the bot could not read its own key (085acc53). Probe 3 found the root cause pattern: Hermes tightened the rewritten config to root and root mode 600, the lock froze that state, and the journal showed the config could not be parsed on every poll while the gateway ran posture blind (8d473ecd). Probe 4 proved the fix, with config at root and the bot group mode 640, a clean journal and working one shot probes (a803e4f1). The feeder failed by the sibling mechanism: the owner home directory at mode 700 blocked Watcher from an inbox whose own permissions were correct, leaving 64 packets unread until the feeder was moved to a service owned path and 69 packets were copied and verified (assistant-msg-d6718939). An earlier review had already flagged the unlocked .env and related installer gaps (c0ec9809), and a second install pass died on an immutable file from the first (92debfcf). Skill search found no skill covering Hermes profile installs, feeder path traversal or runtime readable locks, and the installer corrections made in window live only in that installer. Further sub-bots are already planned on this template, so the checks need to travel as a reusable method. Consolidation was reviewed first, as required at 13 active learned skills: the existing verification skills govern distinct triggers (background status, publishing sessions, user path handoffs, visual gates, credential handoffs), the two servitor skills govern a single consult against a multi seat poll, and the remaining skills govern unrelated domains, so merging any of them would trade specific failing behavior for a vaguer general one and no merge or retirement is proposed. Other candidate signals were not proposed: the YouTube Studio root redirect lesson belongs to the publishing workflow whose skill is still inside its measurement window, the Watcher serve backend timeout has no verified fix yet, and the deterministic handoff suppression candidates name no fixable agent behavior.'
+  review_after: 2026-12-24T00:01:14.765211+00:00
+  reviewed_at: 2026-11-24T00:01:14.765211+00:00
+  run_id: sirun_e1ad03c2adc34fffbdb0d2a9422363da

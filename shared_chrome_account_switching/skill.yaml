@@ -1,0 +1,20 @@
+name: shared_chrome_account_switching
+title: Switch Accounts in a Shared Chrome Profile
+description: Switch to the intended Google account inside a shared signed in Chrome profile and verify the brand channel before publishing work reports itself blocked on a wrong account.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: retired
+  evidence_handles:
+  - assistant-msg-d22913b9
+  - assistant-msg-02a35e20
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: shared_chrome_account_switching no longer appears in active skill discovery and its method is carried in full by publishing_session_and_upload_verification, judged under that skill criterion over the same window.
+    window_days: 30
+  needs_review: false
+  rationale: Retirement half of the consolidation proposed under this finding. This skill method is preserved in the merged publishing_session_and_upload_verification skill, so retiring it loses no guidance and reduces the learned skill count as the 10 skill consolidation trigger requires.
+  review_after: 2026-12-11T01:23:41.890842+00:00
+  reviewed_at: 2026-11-11T01:23:41.890842+00:00
+  run_id: sirun_edb0dc2ac17b4b02ba5435a360f9b657

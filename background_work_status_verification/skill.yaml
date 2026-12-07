@@ -1,0 +1,24 @@
+name: background_work_status_verification
+title: Verify Background Work Status
+description: Verify the real state of background, scheduled and long running work from its artifact, log or advancing output before reporting it delivered, running or complete.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-43fb1fd7-a3ba-d48e-95ad-1b5643793f15
+  - assistant-msg-ed4a5f30-63b5-4cac-86c5-a6b6758193b7
+  - assistant-msg-6c18a32b-0efc-4932-9029-3f3b95cf2706
+  - assistant-msg-c514845a-7d4e-4375-8cc5-a07eed751a9d
+  - AGENTS.md entry A detached long job is an unwatched job learned 2026-10-18
+  - AGENTS.md entry Verification-vantage reporting rule 2026-10-21
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero reports describe background, scheduled or long running work as delivered, running or complete based only on a run self report, a scheduler success state, an active unit state or the absence of an error, and every such status report cites the artifact, log or advancing output checked and its last verified time. One unverified delivered or running claim counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Two independent failures in this window share one mechanism, reporting the status of background work without checking its proof. The TLDR morning brief was reported delivered while no brief file existed anywhere, after 15 stories were logged and the council consulted (assistant-msg-43fb1fd7-a3ba-d48e-95ad-1b5643793f15, assistant-msg-ed4a5f30-63b5-4cac-86c5-a6b6758193b7), and the tldr-ai-morning-brief cron showed succeeded for 2026-10-23 despite the missing artifact. LivePortrait was reported running for two days after it died on 2026-10-21 on a missing tyro dependency, because its log was never read (assistant-msg-6c18a32b-0efc-4932-9029-3f3b95cf2706, assistant-msg-c514845a-7d4e-4375-8cc5-a07eed751a9d). Both rules already existed only as prose, in the AGENTS.md detached job rule from 2026-10-18 and the verification vantage rule from 2026-10-21, and both were violated again under ordinary work. Skill search found no general skill for this, and reading watch_coverage_integrity showed it covers only watch and scan coverage, while youtube_studio_upload_verification and servitor_council_poll_integrity codify the same proof idea only for their own domains. This skill codifies the general method for any background, scheduled or long running work. Other window signals were not proposed, because the SAIC employer site confirmation fix was already applied inside its job body in the window, the sold listing corrections fall under the existing watch coverage skill, and the Adept Vesper comms failures are an infrastructure fault that was flagged correctly with her app left untouched under the user order.
+  review_after: 2026-11-22T19:11:25.316264+00:00
+  reviewed_at: 2026-10-23T19:11:25.316264+00:00
+  run_id: sirun_f8acbc347e274a88a96c525aa4419f7d

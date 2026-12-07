@@ -1,0 +1,5 @@
+name: "build_discipline_pilot"
+title: "Build Discipline"
+description: "Apply a glossary and decisions log, a two pass Standards and Spec review and a closing retro to a substantial build."
+category: "Work and knowledge"
+include_in_prompt: true

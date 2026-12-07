@@ -1,0 +1,22 @@
+name: live_system_diagnosis_by_record
+title: Diagnose Live Systems by the Decisive Record
+description: State no diagnosis or remedy for a live system until the primary record that decides it is named and quoted, with every claim tagged by how it was established.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message 1b2798ad
+  - message 242a1c4b
+  - AGENTS.md process refinements adopted 2026-11-30
+  - MEMORY.md Cog pivot section on the reverted 65536 claim
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero diagnosis or remedy claims about a live system are stated without a named and quoted decisive record, and zero served behavior claims rest on a config declaration alone. One such claim counts as failure.
+    window_days: 30
+  rationale: Two failures in the Dec 3 to Dec 5 window share one mechanism, a diagnosis or remedy stated without reading the record that decides it. On Dec 3 the shim state was reported from the wrong vantage and owned the same turn, and on Dec 5 a 65536 window claim was stated from a config declaration while the engine log showed the served window truly 32768, caught by Vesper (message 1b2798ad) and reverted the same morning. The six process refinements were adopted Nov 30 at the owner's order after council convergence and already live as AGENTS.md prose, yet both failures came after that adoption, matching the precedent where AGENTS.md prose rules violated again earned a managed skill. Skill search found no skill covering the decisive record gate, claim tags, terminal only reads, launch cards, ship a file execution, the parser hold or the tripwire. A consolidation review of the 15 active learned skills read the verification and council families and found them distinct by mechanism, so no merge is proposed. The Dec 5 promise failure is not proposed here because its rule was created the same day and has no repeat evidence yet, and the rev20 smoke hole is a single Cog runner defect already under Vesper and Forge FIX-FIRST review.
+  needs_review: false
+  review_after: 2027-01-05T00:12:57.907778+00:00
+  reviewed_at: 2026-12-06T00:12:57.907778+00:00
+  run_id: sirun_08b845cc0c5f4dfea0d61425cd883a9f

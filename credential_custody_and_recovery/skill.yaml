@@ -1,0 +1,23 @@
+name: credential_custody_and_recovery
+title: Keep Agent-Held Credentials Usable After a Host Fails
+description: Keep an irreplaceable agent-held file token in a second restic-backed copy on the laptop-host, and record the re-mint path for a re-mintable token, so losing the remote host never blocks the work that token serves.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-89709fc1
+  - /home/user/workspace/custom-skills/credential_handoff_verification/skill.yaml
+  - assistant-msg-075b4659
+  - assistant-msg-fe026284
+  - /home/user/MEMORY.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero irreplaceable file-stored tokens are stored on exactly one host, zero outages are caused by a lost sole copy of such a token, every new such token is recorded with its two locations and its expiry with no value in chat or notes, and no Mattermost bot token is copied to a second host. One sole-copy token, one such outage or one copied Mattermost token counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Repair of both blocking verdicts. The counterfactual walk is fixed by narrowing the second-copy rule to irreplaceable file-stored tokens, by defining the sealed copy as a file inside the remote host nightly restic tree copied to the encrypted restic repository on the laptop-host with a restic restore as the agent retrieval path, by treating the re-mintable Facebook page token through its recorded re-mint path instead of a backup, and by excluding browser-profile sessions such as YouTube Studio, which no file copy can duplicate. The conflict walk is fixed by an explicit carve-out for Mattermost bot tokens, which MEMORY.md records as living ONLY on the remote host with values never recorded, and for any other credential the owner ordered sole-sited, with the carve-out also carried in the measurement criterion.
+  review_after: 2027-01-06T00:01:16.617810+00:00
+  reviewed_at: 2026-12-07T00:01:16.617810+00:00
+  run_id: sirun_ad5868716c83419c9766c528169ad10f

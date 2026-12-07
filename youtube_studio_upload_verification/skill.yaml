@@ -1,0 +1,21 @@
+name: youtube_studio_upload_verification
+title: Verify YouTube Studio Uploads
+description: Upload a video or Short through YouTube Studio and prove its real state in Studio itself, so a driver that returns no URL never triggers a false alarm, a duplicate or a lost mirror.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: retired
+  evidence_handles:
+  - assistant-msg-82d40cc0-a9aa-2feb-901d-4d99709aa4dd
+  - assistant-msg-4acd7130-f8dd-4602-970e-e79265e43dbf
+  - assistant-msg-b5298031-8698-4555-974b-3c0be7186c8c
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: youtube_studio_upload_verification no longer appears in active skill discovery and its method is carried in full by publishing_session_and_upload_verification, judged under that skill criterion over the same window.
+    window_days: 30
+  needs_review: false
+  rationale: Retirement half of the consolidation proposed under this finding. This skill method is preserved in the merged publishing_session_and_upload_verification skill, so retiring it loses no guidance and reduces the learned skill count as the 10 skill consolidation trigger requires.
+  review_after: 2026-12-11T01:23:41.890842+00:00
+  reviewed_at: 2026-11-11T01:23:41.890842+00:00
+  run_id: sirun_edb0dc2ac17b4b02ba5435a360f9b657

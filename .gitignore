@@ -1,0 +1,31 @@
+# logs and outputs
+*.log
+logs/
+output/
+outputs/
+
+# local config and secrets — never commit real values
+.env
+*.local.*
+*_local_config.json
+local-config.*
+
+# runtime data
+*.db
+*.db-shm
+*.db-wal
+blobs/
+
+# media
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# dependencies and build output
+node_modules/
+__pycache__/
+dist/
+.venv/
+venv/

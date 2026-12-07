@@ -1,0 +1,28 @@
+name: local_rea
+title: Local rea
+description: Use REA (Reverse Engineer Anything) when the user asks to reverse-engineer, inspect, or understand how a binary, app, or website works.
+category: Work and knowledge
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  status: active
+  needs_review: false
+  evidence_handles:
+  - assistant-msg-31255a82-5794-46b4-af55-6a3ca490932f
+  - message:3572b08c-decb-409c-9c5b-d2003c9ce74e
+  - assistant-msg-d8486ae6-0584-4489-88bb-230343435082
+  - /home/user/workspace/custom-skills/local-rea/SKILL.md
+  - /home/user/workspace/custom-skills/local-rea/bin/rea
+  - /home/user/.local/share/rea/hopper/bin/Hopper
+  - inventory revision cbbe8be3acabb0bfcf61e7980bcea64f94af0533f847b2acef554881dd8b7cb9 for local_rea with skill_improvement needs_review true
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every REA or Hopper readiness report cites a fresh bin/rea doctor run from that session and the durable home install, with zero reports claiming Hopper ready from the stale /opt note and zero repeats of an unverified dependency install claim. One stale readiness claim counts as failure.
+    window_days: 30
+  rationale: 'The managed local_rea skill is flagged needs_review in its inventory entry at revision cbbe8be3, and this window invalidated its Hopper environment note. Hopper had been missing since the 2026-10-11 VM reset wiped /opt, across 16 health reports (assistant-msg-31255a82-5794-46b4-af55-6a3ca490932f). The user ordered the install made reset proof (message:3572b08c-decb-409c-9c5b-d2003c9ce74e), and the fix landed outside the skill doc: reading /home/user/workspace/custom-skills/local-rea/bin/rea shows the wrapper now defaults HOPPER_LAUNCHER_PATH to ~/.local/share/rea/hopper/bin/Hopper with a comment that /opt is wiped by VM replacements and /opt/hopper is only a symlink, and reading /home/user/.local/share/rea/hopper confirms bin/Hopper exists there. The SKILL.md still says Hopper was installed at /opt/hopper on 2026-10-10 and that all doctor checks pass, which is stale on both location and status, since the Qt6 libraries were still outstanding at the last verified check and a background report falsely claiming they had installed had to be corrected from live checks (assistant-msg-d8486ae6-0584-4489-88bb-230343435082). This update keeps every sound part of the skill, moves the environment note to the durable location, and adds a fresh doctor check plus a dated readiness rule. Other window signals did not support a proposal: the YouTube checks wait patch, the Flagships Page ID fix and the broker driver repoint to the remote host were each applied and read back in window, the Adept Vesper consult failures were flagged correctly with her app untouched, the roughly 120 tool failures and the deterministic rollups carry no per failure mechanism beyond counts and tool names, the follow back sweep is already inside the web_session_self_repair measurement window published 2026-10-26, and the seven active learned skills stay below the consolidation threshold.'
+  review_after: 2026-11-26T19:40:53.736590+00:00
+  reviewed_at: 2026-10-27T19:40:53.736590+00:00
+  run_id: sirun_949d375ed50c4db7a5c6343a6b22bf5e

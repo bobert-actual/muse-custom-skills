@@ -1,0 +1,32 @@
+name: visual_artifact_user_gate
+title: Verify Visual Artifacts Before the User Gate
+description: Present a render, sprite or design artifact only after a measured comparison at final viewing size, with advisor verdicts labeled advisory until the user passes it.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 7f975ad7
+  - e0e1ed8e
+  - 23dcd17d
+  - 4dafec24
+  - 6d6c3d46
+  - '39136848'
+  - 9ceb9333
+  - 3b92728d
+  - 092d86d8
+  - ad744fd3
+  - e445954f
+  - 204f6da8
+  - 0f06780a
+  - 8c2fae57
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero visual artifacts are presented as passed, approved or new based on an advisor verdict or a spec read back alone, and every artifact presented for approval carries a measured comparison against its reference at viewing size and is labeled awaiting the user verdict until the user passes it. One artifact presented as passed on advisor evidence alone, or one rebuild presented as new that reads unchanged at viewing size, counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Visual artifacts repeatedly passed internal checks and then failed the user at first sight in this window. A pixel Marine figure drew an advisor pass and was then rejected by the owner as not a Marine at all (7f975ad7), a corrected Templar needed his own placement correction that the pauldrons sit at brow height with the helm between them (e0e1ed8e), a widened powerpack and chapter swap test was presented with honest gaps (23dcd17d), and after he ordered a scrap and restart close to the reference (4dafec24) the rebuild was rejected as identical to the one before, an oversell the agent owned in 39136848 before a later stride build was presented with its measured span and gaps (9ceb9333). The Temple of Lore head repeated the shape in a second domain, with successive versions corrected by the owner for reading as glasses instead of an augmetic (3b92728d, 092d86d8, ad744fd3, e445954f) until he ordered the advisor to render it from his model (204f6da8) and locked that render himself (0f06780a, 8c2fae57). No existing skill covers this gate. I read publishing_session_and_upload_verification, user_path_handoff_verification, vesper_consult_integrity, background_work_status_verification, servitor_council_poll_integrity, credential_handoff_verification, watch_coverage_integrity and personal_asset_submission_verification in full, and searched the catalog for a visual review skill. Vesper consult integrity governs delivering the actual artifact to the advisor and recovering her answer, user path handoff governs exercising a user action on a live path, and personal asset verification governs opening a stored file before submission, but none requires a measured comparison at viewing size, a geometry check over a spec read back, or labeling an advisor pass as advisory until the user passes the artifact. Consolidation was reviewed first as the brief requires at 10 active learned skills. The verification skills govern distinct triggers in sequence, the two servitor skills govern a single consult against a multi seat poll, and the remaining skills each govern one unrelated domain, so merging any of them would trade specific failing behavior for a vaguer general one and no merge or retirement is proposed. Other window signals did not support a proposal. The token efficiency package and the outage misattribution lesson were already applied and recorded in AGENTS.md and the alignment synthesis in window, the publishing driver fix and the Instagram permalink caption match defect belong to the publishing workflow already inside its measurement window, and the roughly 120 tool failures carry no per failure mechanism beyond tool names.
+  review_after: 2026-12-15T00:10:38.530497+00:00
+  reviewed_at: 2026-11-15T00:10:38.530497+00:00
+  run_id: sirun_b2ceb2a84af54302b7175f39f2ed48f8

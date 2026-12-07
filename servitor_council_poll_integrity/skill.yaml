@@ -1,0 +1,24 @@
+name: servitor_council_poll_integrity
+title: Servitor Council Poll Integrity
+description: Run a multi seat servitor council poll so every seat verifiably receives the packet, every answer is captured to durable storage, and synthesis attributes only answers actually received.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-7abde7f9
+  - assistant-msg-8fcb88a3
+  - assistant-msg-ca3baa83
+  - assistant-msg-3f47d991
+  - assistant-msg-c06191a7
+  - assistant-msg-13e7cf8e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every council poll synthesis is built only from durable per seat answer files with a receipt list naming answered and missing seats, with zero syntheses drawn from empty prompt launches, zero answers lost to temporary storage, and zero misattributed seat positions. One lost, empty or misattributed seat answer in a synthesis counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Council polls failed in their plumbing, not their substance, at least four times in this window. One XR500 council launch sent an empty prompt to four of five seats because of a path slip in the launcher, caught and relaunched only because the agent checked (assistant-msg-7abde7f9). A later poll completed but its answers were lost unread when a VM replacement wiped the temporary files they were held in, forcing a rerun into durable storage (assistant-msg-8fcb88a3). A detailed answer was credited to DeepSeek when it was actually Perplexity speaking and the DeepSeek run had silently failed to submit, an attribution error the agent had to correct in both records (assistant-msg-ca3baa83). The shirt review council lost Grok and DeepSeek on the tunnel after retries (assistant-msg-3f47d991), and an earlier XR500 poll needed seats re-polled after driver hiccups (assistant-msg-c06191a7, assistant-msg-13e7cf8e). The council is the standing quality control route for substantive work, so unverified launches, temporary storage and unchecked bylines directly corrupt decisions. Existing guidance covers driver capture quirks, such as retrying a run that returns the prompt without an answer, but skill search found no skill covering launch verification, durable answer capture, receipt checks or attribution, so this codifies those four checks as one poll integrity method.
+  review_after: 2026-11-16T19:47:21.633403+00:00
+  reviewed_at: 2026-10-17T19:47:21.633403+00:00
+  run_id: sirun_5c09fbee92b64df2931bb90ce6424b30

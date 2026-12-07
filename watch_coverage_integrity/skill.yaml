@@ -1,0 +1,26 @@
+name: watch_coverage_integrity
+title: Watch Coverage Integrity
+description: Build or rebuild a scheduled watch, scan or monitor so it proves its coverage complete, reports blind sources as blind, and never presents stale, partial or duplicate results as new finds.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-fd3cae4f
+  - assistant-msg-8ed60c91
+  - assistant-msg-bcb53204
+  - assistant-msg-ac92a947
+  - MEMORY.md 2026-10-17 equipment search pipeline rebuilt to v2 entry
+  - MEMORY.md 2026-10-17 lab deal watch pipeline rebuilt to v2 entry
+  - cron job watch-equip-maintenance
+  - cron job watch-lab-maintenance
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every watch or scan run that reports results also reports a per source coverage manifest, and there are zero runs that present a blocked, unpaginated or stale result as complete or new, and zero duplicate deliveries of the same item in the same window. One silent partial coverage claim or one duplicate delivery counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Three independent watches failed the same way in this window, by reporting partial coverage as complete. The saved listings check saw only the first 20 of 39 saved listings because the Marketplace API caps a page at 20 and the job never turned the page (assistant-msg-fd3cae4f). The equipment watch v1 monolith claimed no degraded coverage while sources were blocked and presented a 332 day old index entry as live, which forced the 2026-10-17 v2 rebuild recorded in MEMORY.md. A final hour Mac mini alert was then delivered three times in the same minute (assistant-msg-8ed60c91, assistant-msg-bcb53204, assistant-msg-ac92a947), a delivery dedupe failure in the same pipeline family. The v2 rebuilds proved the countermeasures work in practice, with per source canaries and circuit breakers, a coverage manifest that separates blind from quiet, a freshness gate, deterministic fit gates before servitor checks, per hunt hot indexes and append only dedupe keys, and the lab v2 baseline run held dedupe with zero old listings re-reported. Those mechanisms currently live only inside individual cron bodies and goal rebuild folders, so the next new watch would have to re-derive them. Skill search returned no existing skill covering watch coverage, pagination completeness, canaries or coverage manifests, so this codifies the verified pattern as one reusable skill. The firmware flash sagas were not proposed because several of their explanations were revised or left unresolved inside the window, and the honesty status rule from the DAP-1610 handover is already carried in MEMORY.md and visibly changed behavior in the same window.
+  review_after: 2026-11-16T19:47:21.633403+00:00
+  reviewed_at: 2026-10-17T19:47:21.633403+00:00
+  run_id: sirun_5c09fbee92b64df2931bb90ce6424b30

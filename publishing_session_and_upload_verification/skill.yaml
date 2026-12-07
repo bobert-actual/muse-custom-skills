@@ -1,0 +1,21 @@
+name: publishing_session_and_upload_verification
+title: Publishing Session and Upload Verification
+description: Repair a lapsed or wrong account web session in the profile a publishing job drives, then verify a social post or upload on its own platform before reporting, reposting or staging it as owed.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-703ff398-c65b-4bec-9702-7b1e5c5ac523
+  - assistant-msg-94939e1b-71ff-469e-abf1-de4dc4294bde
+  - assistant-msg-52a74ca4-204b-5c8b-f3fd-3f90f8a11808
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, zero publishing uploads stalled in a background tab are judged failed or hung without a background reload attempt, zero are recovered by raising or focusing a window, and every stalled upload that still shows no traffic after a reload is recorded UNKNOWN with its named stage and blocks dependent steps. One instance counts as failure.
+    window_days: 30
+  needs_review: false
+  rationale: Repair of the rejected visible-tab proposal. The home moves from user_path_handoff_verification to publishing_session_and_upload_verification, because the Rite 113 freezes are publishing uploads that skill governs and its upload jobs load, which answers the wrong-home and no-load-path verdicts. The prescription changes from a visible-tab rerun to reloading the page as a fresh document in the same background tab, the durable fix proven in assistant-msg-94939e1b-71ff-469e-abf1-de4dc4294bde to render regardless of visibility, which answers the counterfactual verdict. Raising or focusing is explicitly forbidden and demoted to diagnosis only, reconciling with the Browser Window Manners that keep every tab in the background and never raise a Chrome window on the user machines, which answers the conflict verdict. The new content is a recovery procedure the publishing skill lacked, since it previously only watched and named a no-traffic upload UNKNOWN, so it is not a restatement of the AGENTS.md prose. The raised-and-focused lesson learned live in assistant-msg-52a74ca4-204b-5c8b-f3fd-3f90f8a11808 is corrected here into a background-only recovery rather than repeated as method.
+  review_after: 2027-01-03T00:01:21.268379+00:00
+  reviewed_at: 2026-12-04T00:01:21.268379+00:00
+  run_id: sirun_dd3436cac6ac4698878802e2b5043b5d
